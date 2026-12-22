@@ -58,3 +58,28 @@ const setScreenHeights = () => {
 };
 setScreenHeights();
 window.addEventListener('resize', setScreenHeights);
+
+
+
+// Total Kids: misma velocidad de recorrido que las otras capturas
+const allShots = [...document.querySelectorAll('.mock-screen img')];
+const kidsShot = document.querySelector('.mock-screen img[src*="totalkids"]');
+
+const scrollDistance = (img) =>
+  Math.max(img.offsetHeight - img.parentElement.clientHeight, 0);
+
+const syncSpeed = () => {
+  const others = allShots
+    .filter((img) => img !== kidsShot)
+    .map(scrollDistance)
+    .filter((d) => d > 0);
+  if (!kidsShot || !others.length) return;
+
+  // píxeles por segundo de las otras (recorren su imagen en 6 s)
+  const speed = others.reduce((a, b) => a + b, 0) / others.length / 6;
+  kidsShot.style.transitionDuration = `${scrollDistance(kidsShot) / speed}s`;
+};
+
+allShots.forEach((img) => img.addEventListener('load', syncSpeed));
+window.addEventListener('resize', syncSpeed);
+syncSpeed();
