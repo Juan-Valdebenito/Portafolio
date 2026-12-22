@@ -660,8 +660,3 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; margin: 0; }
   .section { padding: 60px 20px; }
 }
 
-/* Recorrido más lento para Total Kids */
-.project-featured:hover .mock-screen img[src*="totalkids"] {
-  transition-duration: 20s;
-  transition-timing-function: linear;
-}
