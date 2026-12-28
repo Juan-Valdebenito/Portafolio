@@ -660,3 +660,7 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -0.02em; margin: 0; }
   .section { padding: 60px 20px; }
 }
 
+
+@media (min-width: 860px) {
+  .skills-grid { grid-template-columns: repeat(3, 1fr); }
+}
