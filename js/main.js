@@ -47,7 +47,7 @@ const observer = new IntersectionObserver(
 revealEls.forEach((el) => observer.observe(el));
 
 // Footer year
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = '2027';
 
 // Project screenshots: let the hover scroll stop exactly at the bottom of each image
 const mockScreens = document.querySelectorAll('.mock-screen');
